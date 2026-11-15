@@ -2,6 +2,7 @@
 import { useContext } from "react";
 
 import "./Navbar.css";
+import { Link } from "react-router-dom";
 import AuthContext from "../../context/AuthContext";
 import { useCart } from "../../context/CartContext";
 
@@ -19,12 +20,11 @@ function Navbar() {
             </div>
 
             <div className="nav-links">
-                <a href="#">Home</a>
-                <a href="#">Shop</a>
-                <a href="#">Categories</a>
-                <a href="#">Cart</a>
+                <Link to="/">Home</Link>
+                <Link to="/">Shop</Link>
+                <Link to="/">Categories</Link>
+                <Link to="/cart">Cart</Link>
             </div>
-
             <div className="nav-icons">
                 <span>🔍</span>
 
@@ -39,7 +39,9 @@ function Navbar() {
                 )}
 
                 {/* NEW FUNCTIONALITY: Shared cart count dikhana */}
-                <span>🛒 Cart ({cartCount})</span>
+                <Link to="/cart">
+                    🛒 Cart ({cartCount})
+                </Link>
             </div>
         </nav>
     );

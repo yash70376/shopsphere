@@ -1,5 +1,6 @@
 
 import "./Cart.css";
+import { Link } from "react-router-dom";
 
 import CartItem from "../../components/CartItem/CartItem";
 import { useCart } from "../../context/CartContext";
@@ -7,6 +8,13 @@ import { useCart } from "../../context/CartContext";
 function Cart() {
     // NEW FUNCTIONALITY: Shared cart ka actual data lena
     const { cartItems } = useCart();
+    const totalItems = cartItems.reduce(function (total, item) {
+        return total + item.quantity;
+    }, 0);
+
+    const grandTotal = cartItems.reduce(function (total, item) {
+        return total + item.price * item.quantity;
+    }, 0);
 
     return (
         <main className="cart-page">
@@ -25,7 +33,7 @@ function Cart() {
                     {cartItems.length === 0 ? (
                         <p>Your cart is empty.</p>
                     ) : (
-                        cartItems.map(function(item) {
+                        cartItems.map(function (item) {
                             return (
                                 <CartItem
                                     key={item.id}
@@ -40,8 +48,15 @@ function Cart() {
                 <aside className="order-summary">
                     <h2>Order Summary</h2>
 
-                    <p>Cart items: {cartItems.length}</p>
+                    <p>Total items: {totalItems}</p>
+
+                    <p>Grand Total: ${grandTotal.toFixed(2)}</p>
                 </aside>
+                {cartItems.length > 0 && (
+                    <Link to="/checkout">
+                        Proceed to Checkout
+                    </Link>
+                )}
 
             </div>
 

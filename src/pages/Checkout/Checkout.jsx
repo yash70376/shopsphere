@@ -1,22 +1,19 @@
 import "./Checkout.css";
+import { useCart } from "../../context/CartContext";
 
 function Checkout() {
-    let cartItems = [
-        {
-            id: "p1",
-            name: "SonicPro Wireless Headphones",
-            price: 199.99,
-            quantity: 1
-        },
-        {
-            id: "p2",
-            name: "Aura Smartwatch Series 5",
-            price: 149.50,
-            quantity: 1
-        }
-    ];
+    const { cartItems } = useCart();
+
+    const subtotal = cartItems.reduce(function (total, item) {
+        return total + item.price * item.quantity;
+    }, 0);
+
+    const shipping = cartItems.length > 0 ? 10 : 0;
+
+    const grandTotal = subtotal + shipping;
 
     return (
+
         <main className="checkout-page">
 
             <div className="checkout-header">
@@ -107,7 +104,7 @@ function Checkout() {
 
                     <div className="checkout-products">
 
-                        {cartItems.map(function(item) {
+                        {cartItems.map(function (item) {
 
                             return (
                                 <div
@@ -121,7 +118,7 @@ function Checkout() {
                                     </div>
 
                                     <span>
-                                        ${item.price}
+                                        ${(item.price * item.quantity).toFixed(2)}
                                     </span>
 
                                 </div>
@@ -132,23 +129,21 @@ function Checkout() {
                     </div>
 
                     <div className="summary-divider"></div>
-
+<div className="summary-row">
+    <span>Subtotal</span>
+    <span>${subtotal.toFixed(2)}</span>
+</div>
                     <div className="summary-row">
-                        <span>Subtotal</span>
-                        <span>$349.49</span>
-                    </div>
-
-                    <div className="summary-row">
-                        <span>Shipping</span>
-                        <span>$10.00</span>
-                    </div>
+    <span>Shipping</span>
+    <span>${shipping.toFixed(2)}</span>
+</div>
 
                     <div className="summary-divider"></div>
 
                     <div className="summary-total">
-                        <span>Total</span>
-                        <span>$359.49</span>
-                    </div>
+    <span>Total</span>
+    <span>${grandTotal.toFixed(2)}</span>
+</div>
 
                     <button className="place-order-button">
                         Place Order

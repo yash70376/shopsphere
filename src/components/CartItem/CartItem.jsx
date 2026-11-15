@@ -3,13 +3,19 @@ import "./CartItem.css";
 import { useCart } from "../../context/CartContext";
 
 function CartItem({ item }) {
+    const { removeFromCart, updateCartQuantity } = useCart();
 
-    // NEW FUNCTIONALITY: Shared cart se remove function lena
-    const { removeFromCart } = useCart();
+    function decreaseQuantity() {
+        updateCartQuantity(item.id, item.quantity - 1);
+    }
+
+    function increaseQuantity() {
+        updateCartQuantity(item.id, item.quantity + 1);
+    }
+    const itemSubtotal = item.price * item.quantity;
 
     return (
         <div className="cart-item">
-
             <div className="cart-item-image">
                 <img
                     src={item.image}
@@ -18,7 +24,6 @@ function CartItem({ item }) {
             </div>
 
             <div className="cart-item-info">
-
                 <h3>{item.name}</h3>
 
                 <p className="cart-item-category">
@@ -28,29 +33,36 @@ function CartItem({ item }) {
                 <p className="cart-item-price">
                     ${item.price}
                 </p>
+                <p className="cart-item-subtotal">
+                    Subtotal: ${itemSubtotal.toFixed(2)}
+                </p>
 
                 <div className="cart-item-actions">
-
                     <div className="cart-quantity">
-                        <button>−</button>
+                        <button
+                            onClick={decreaseQuantity}
+                            disabled={item.quantity <= 1}
+                        >
+                            −
+                        </button>
+
                         <span>{item.quantity}</span>
-                        <button>+</button>
+
+                        <button onClick={increaseQuantity}>
+                            +
+                        </button>
                     </div>
 
-                    {/* NEW FUNCTIONALITY: Product ko cart se remove karna */}
                     <button
                         className="remove-button"
-                        onClick={function() {
+                        onClick={function () {
                             removeFromCart(item.id);
                         }}
                     >
                         Remove
                     </button>
-
                 </div>
-
             </div>
-
         </div>
     );
 }
