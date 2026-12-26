@@ -50,9 +50,6 @@ function Login() {
         if (Object.keys(validationErrors).length === 0) {
             login();
 
-            console.log("Login data:");
-            console.log("Email:", email);
-            console.log("Password:", password);
         }
     }
 
