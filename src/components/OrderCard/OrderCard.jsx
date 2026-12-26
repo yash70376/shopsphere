@@ -1,12 +1,12 @@
+
 import "./OrderCard.css";
+import { Link } from "react-router-dom";
 
 function OrderCard({ order }) {
-
     return (
         <div className="order-card">
 
             <div className="order-top">
-
                 <div>
                     <p className="order-label">Order ID</p>
                     <h3>{order.id}</h3>
@@ -15,12 +15,9 @@ function OrderCard({ order }) {
                 <span className={`order-status ${order.status.toLowerCase()}`}>
                     {order.status}
                 </span>
-
             </div>
 
-
             <div className="order-middle">
-
                 <div>
                     <p className="order-label">Order Date</p>
                     <p>{order.date}</p>
@@ -37,20 +34,14 @@ function OrderCard({ order }) {
                         ${order.total}
                     </p>
                 </div>
-
             </div>
 
-
             <div className="order-bottom">
+                <p>{order.productName}</p>
 
-                <p>
-                    {order.productName}
-                </p>
-
-                <button>
+                <Link to="/order-details" className="order-details-link">
                     View Details
-                </button>
-
+                </Link>
             </div>
 
         </div>

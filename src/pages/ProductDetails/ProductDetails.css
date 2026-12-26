@@ -1,194 +1,277 @@
+
 .product-details-page {
-    padding: 50px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 42px 32px 65px;
 }
-
-
-/* Main Product Details */
 
 .product-details {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    background-color: white;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 52px;
     padding: 30px;
-    border-radius: 16px;
-    border: 1px solid #eeeeee;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
 }
-
-
-/* Product Image */
 
 .product-details-image {
     width: 100%;
-    height: 500px;
-    background-color: #f3f4f6;
-    border-radius: 12px;
+    height: 470px;
+    background: #f7f7f5;
     overflow: hidden;
 }
 
 .product-details-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    padding: 28px;
 }
 
-
-/* Product Information */
-
 .product-details-info {
-    padding: 20px 10px;
+    padding: 12px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .details-category {
-    font-size: 13px;
-    color: #777;
-    margin-bottom: 12px;
+    font-size: 12px;
+    color: #777777;
+    margin-bottom: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
 }
 
 .product-details-info h1 {
-    font-size: 36px;
-    color: #102a43;
+    font-size: 30px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: #222222;
     margin-bottom: 15px;
 }
-
-
-/* Rating */
 
 .details-rating {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 15px;
-    margin-bottom: 20px;
+    font-size: 14px;
+    margin-bottom: 23px;
+    color: #444444;
 }
 
 .details-rating span {
-    color: #777;
+    color: #777777;
 }
-
-
-/* Price */
 
 .details-price {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 25px;
+    gap: 13px;
+    margin-bottom: 22px;
 }
 
 .current-price {
     font-size: 28px;
-    font-weight: bold;
-    color: #111827;
+    font-weight: 600;
+    color: #222222;
 }
 
 .old-price {
     font-size: 15px;
-    color: #999;
+    color: #999999;
     text-decoration: line-through;
 }
 
-
-/* Description */
-
 .details-description {
-    color: #666;
-    line-height: 1.7;
-    font-size: 15px;
-    margin-bottom: 25px;
+    color: #666666;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 22px;
 }
 
-
-/* Stock */
-
 .details-stock {
-    color: #555;
-    margin-bottom: 25px;
+    color: #555555;
+    font-size: 14px;
+    margin-bottom: 17px;
 }
 
 .details-stock strong {
-    color: #15803d;
+    color: #287a45;
+    margin-left: 6px;
 }
 
+.low-stock-warning {
+    color: #b45309;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
 
-/* Quantity */
+.out-of-stock {
+    color: #b42318;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
 
 .details-quantity {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 25px;
+    gap: 18px;
+    margin-bottom: 20px;
 }
 
 .details-quantity > span {
+    font-size: 14px;
     font-weight: 600;
+    color: #333333;
 }
 
 .quantity-box {
     display: flex;
     align-items: center;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    overflow: hidden;
+    border: 1px solid #dddddd;
 }
 
 .quantity-box button {
     width: 40px;
-    height: 40px;
+    height: 39px;
     border: none;
-    background-color: #f3f4f6;
+    background: #f7f7f7;
     cursor: pointer;
     font-size: 18px;
+    color: #333333;
+}
+
+.quantity-box button:hover {
+    background: #eeeeee;
 }
 
 .quantity-box span {
     width: 40px;
     text-align: center;
+    font-size: 14px;
 }
 
+.product-details-info > button:not(.add-cart-button) {
+    padding: 11px 17px;
+    margin-bottom: 12px;
+    border: 1px solid #cccccc;
+    background: #ffffff;
+    color: #333333;
+    font-size: 14px;
+    cursor: pointer;
+}
 
-/* Add To Cart */
+.product-details-info > button:not(.add-cart-button):hover {
+    border-color: #222222;
+}
 
 .add-cart-button {
     width: 100%;
     padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background-color: #062b5c;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
+    border: 1px solid #222222;
+    border-radius: 3px;
+    background: #222222;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .add-cart-button:hover {
-    background-color: #0a3d7d;
+    background: #444444;
 }
 
+.cart-message {
+    margin-top: 12px;
+    color: #287a45;
+    font-size: 13px;
+}
 
-/* Related Products */
+.product-details-info button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
 
 .related-products {
-    margin-top: 60px;
+    margin-top: 55px;
 }
 
 .related-header {
-    text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 23px;
 }
 
 .related-header h2 {
-    font-size: 30px;
-    color: #102a43;
+    font-size: 24px;
+    font-weight: 600;
+    color: #222222;
 }
 
 .related-header p {
-    margin-top: 8px;
-    color: #777;
+    margin-top: 7px;
+    color: #777777;
+    font-size: 14px;
 }
 
 .related-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .product-details {
+        gap: 28px;
+    }
+
+    .product-details-image {
+        height: 390px;
+    }
+
+    .related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .product-details-page {
+        padding: 25px 16px 42px;
+    }
+
+    .product-details {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 16px;
+    }
+
+    .product-details-image {
+        height: 300px;
+    }
+
+    .product-details-info {
+        padding: 8px 0;
+    }
+
+    .product-details-info h1 {
+        font-size: 24px;
+    }
+
+    .current-price {
+        font-size: 24px;
+    }
+
+    .related-products {
+        margin-top: 40px;
+    }
+
+    .related-header h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 420px) {
+    .related-grid {
+        grid-template-columns: 1fr;
+    }
 }

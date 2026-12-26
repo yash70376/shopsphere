@@ -3,12 +3,12 @@ import { memo } from "react";
 import "./ProductGrid.css";
 import ProductCard from "../ProductCard/ProductCard";
 
-// NEW FUNCTIONALITY: Parent se products aur callback receive karna
+// Parent se products aur callback receive karna
 function ProductGrid({ products, onProductSelect }) {
     console.log("ProductGrid rendered");
 
     return (
-        <section className="products-section">
+        <section className="products-section" id="all-products">
             <div className="products-header">
                 <h2>All Products</h2>
                 <p>Explore our complete collection</p>
@@ -29,5 +29,5 @@ function ProductGrid({ products, onProductSelect }) {
     );
 }
 
-// NEW FUNCTIONALITY: Props unchanged hon toh re-render skip karne ki koshish
+// Props unchanged hon toh unnecessary re-render skip karne ki koshish
 export default memo(ProductGrid);

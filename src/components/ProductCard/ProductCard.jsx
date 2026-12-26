@@ -1,20 +1,29 @@
 
+import { Link } from "react-router-dom";
+
 function ProductCard({ product, onProductSelect }) {
     return (
         <div className="product-card">
-            <div className="product-image">
-                <img
-                    src={product.image}
-                    alt={product.name}
-                />
-            </div>
+            <Link to="/product-details" className="product-details-link">
+                <div className="product-image">
+                    <img
+                        src={product.image}
+                        alt={product.name}
+                    />
+                </div>
+            </Link>
 
             <div className="product-info">
                 <p className="product-category">
                     {product.category}
                 </p>
 
-                <h3>{product.name}</h3>
+                <Link
+                    to="/product-details"
+                    className="product-title-link"
+                >
+                    <h3>{product.name}</h3>
+                </Link>
 
                 <p className="product-description">
                     {product.description}
@@ -31,7 +40,6 @@ function ProductCard({ product, onProductSelect }) {
                         </span>
                     </div>
 
-                    {/* NEW FUNCTIONALITY: Click par parent callback call karna */}
                     <button onClick={() => onProductSelect(product)}>
                         Add
                     </button>

@@ -1,37 +1,282 @@
+
+/* =================================
+   SHOPSPHERE - PREMIUM NAVBAR
+================================= */
+
 .navbar {
-    height: 70px;
-    background-color: #062b5c;
-    color: white;
+    width: 100%;
+    min-height: 78px;
+    padding: 12px 5%;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
 
-    padding: 0 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 15px rgba(15, 23, 42, 0.04);
 }
+
+/* Brand Logo */
 
 .logo {
-    font-size: 22px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+
+    white-space: nowrap;
+    cursor: pointer;
 }
+
+.logo::before {
+    content: "S";
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    color: #ffffff;
+    background: var(--accent);
+
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0;
+
+    box-shadow: 0 4px 10px rgba(249, 115, 22, 0.22);
+}
+
+/* Navigation Links */
 
 .nav-links {
     display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 30px;
+
+    flex-wrap: wrap;
 }
 
 .nav-links a {
-    color: white;
-    text-decoration: none;
+    position: relative;
+
+    color: #475569;
     font-size: 14px;
+    font-weight: 600;
+
+    padding: 8px 0;
+
+    transition: color 0.25s ease;
 }
 
 .nav-links a:hover {
-    color: #ff7a45;
+    color: var(--accent);
 }
+
+/* Orange Hover Underline */
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--accent);
+    border-radius: 5px;
+
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Right Side Navbar Actions */
 
 .nav-icons {
     display: flex;
-    gap: 18px;
-    font-size: 18px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+
+    flex-wrap: wrap;
+
+    color: var(--primary);
+    font-size: 14px;
+}
+
+/* Search Icon */
+
+.nav-icons > span:first-child {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface-soft);
+    border-radius: 50%;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: background 0.25s ease;
+}
+
+.nav-icons > span:first-child:hover {
+    background: #ffedd5;
+}
+
+/* User Information */
+
+.nav-icons > span:not(:first-child) {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Login and Logout Buttons */
+
+.nav-icons button {
+    border: none;
+    border-radius: 9px;
+
+    padding: 10px 19px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.nav-icons button:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(249, 115, 22, 0.2);
+}
+
+/* Cart Link */
+
+.nav-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 10px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--primary);
+    background: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.nav-icons a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #fff7ed;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 14px 3%;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 17px;
+    }
+
+    .nav-icons {
+        gap: 9px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .navbar {
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .logo {
+        width: 100%;
+        justify-content: center;
+        font-size: 23px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 17px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .nav-icons {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .nav-icons button {
+        padding: 9px 14px;
+    }
+
+    .nav-icons a {
+        padding: 9px 12px;
+    }
+}
+
+@media (max-width: 360px) {
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
 }

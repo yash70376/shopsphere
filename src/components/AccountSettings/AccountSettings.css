@@ -1,22 +1,25 @@
+
 .account-settings {
-    margin-top: 25px;
-    padding: 30px;
-    background-color: white;
-    border: 1px solid #eeeeee;
-    border-radius: 12px;
+    margin-top: 22px;
+    padding: 26px 28px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
 }
 
 .account-settings > h2 {
-    font-size: 22px;
-    color: #102a43;
-    margin-bottom: 25px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 12px;
 }
 
 .setting-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 0;
+    gap: 16px;
+    padding: 19px 0;
     border-bottom: 1px solid #eeeeee;
 }
 
@@ -25,26 +28,41 @@
 }
 
 .setting-item h3 {
-    font-size: 16px;
-    color: #111827;
-    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 5px;
 }
 
 .setting-item p {
     font-size: 13px;
-    color: #777;
+    color: #777777;
+    line-height: 1.5;
 }
 
 .setting-item button {
+    flex-shrink: 0;
     padding: 9px 16px;
-    border: 1px solid #062b5c;
-    border-radius: 7px;
-    background-color: white;
-    color: #062b5c;
+    border: 1px solid #cccccc;
+    border-radius: 3px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 13px;
     cursor: pointer;
 }
 
 .setting-item button:hover {
-    background-color: #062b5c;
-    color: white;
+    border-color: #222222;
+    color: #222222;
+}
+
+@media (max-width: 450px) {
+    .account-settings {
+        padding: 20px;
+    }
+
+    .setting-item {
+        align-items: flex-start;
+        gap: 12px;
+    }
 }

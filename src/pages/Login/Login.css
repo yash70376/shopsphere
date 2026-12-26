@@ -1,105 +1,89 @@
+
 .login-page {
     min-height: calc(100vh - 70px);
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 50px 20px;
+    padding: 40px 20px;
 }
 
-.login-card {
+.login-container {
     width: 100%;
-    max-width: 450px;
-    background-color: white;
-    padding: 35px;
-    border: 1px solid #eeeeee;
-    border-radius: 14px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    max-width: 420px;
+    padding: 34px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
 }
 
-.login-header {
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-.login-header h1 {
-    font-size: 30px;
-    color: #102a43;
+.login-container h1 {
     margin-bottom: 8px;
+    color: #222222;
+    font-size: 28px;
+    font-weight: 700;
 }
 
-.login-header p {
-    color: #777;
+.login-container > p {
+    margin-bottom: 28px;
+    color: #777777;
     font-size: 14px;
 }
 
-.login-form {
+.login-container form {
     display: flex;
     flex-direction: column;
 }
 
-.form-group {
+.login-container .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 19px;
 }
 
-.form-group label {
-    font-size: 14px;
+.login-container .form-group label {
+    color: #444444;
+    font-size: 13px;
     font-weight: 600;
-    color: #374151;
 }
 
-.form-group input {
-    padding: 12px 14px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+.login-container .form-group input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    color: #222222;
     font-size: 14px;
     outline: none;
 }
 
-.form-group input:focus {
-    border-color: #062b5c;
+.login-container .form-group input:focus {
+    border-color: #555555;
 }
 
-.forgot-password {
-    text-align: right;
-    margin-bottom: 20px;
-}
-
-.forgot-password a {
-    color: #062b5c;
-    text-decoration: none;
-    font-size: 13px;
-}
-
-.login-form > button {
+.login-container form > button {
+    margin-top: 5px;
     padding: 13px;
-    border: none;
-    border-radius: 8px;
-    background-color: #062b5c;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
+    border: 1px solid #222222;
+    border-radius: 4px;
+    background: #222222;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
 }
 
-.login-form > button:hover {
-    background-color: #0a3d7d;
+.login-container form > button:hover {
+    background: #444444;
 }
 
-.signup-link {
-    text-align: center;
-    margin-top: 25px;
+.login-container .form-error {
+    color: #b42318;
+    font-size: 12px;
 }
 
-.signup-link p {
-    font-size: 14px;
-    color: #777;
-}
-
-.signup-link a {
-    color: #062b5c;
-    font-weight: 600;
-    text-decoration: none;
+@media (max-width: 480px) {
+    .login-container {
+        padding: 25px 20px;
+    }
 }

@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import "./Products.css";
@@ -7,8 +6,8 @@ import SearchBar from "../../components/SearchBar/SearchBar";
 import ProductFilters from "../../components/ProductFilters/ProductFilters";
 import ProductGrid from "../../components/ProductGrid/ProductGrid";
 import Pagination from "../../components/Pagination/Pagination";
+import CategorySection from "../../components/CategorySection/CategorySection";
 
-// NEW FUNCTIONALITY: Shared cart access karna
 import { useCart } from "../../context/CartContext";
 
 function Products() {
@@ -16,17 +15,20 @@ function Products() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Existing functionality: Search state
     const [search, setSearch] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("All Categories");
+    const [sortOption, setSortOption] = useState("Featured");
 
-    // NEW FUNCTIONALITY: Shared cart ka addToCart function lena
+    // Pagination state
+    const [currentPage, setCurrentPage] = useState(1);
+    const productsPerPage = 4;
+
     const { addToCart } = useCart();
 
-    useEffect(function() {
+    useEffect(function () {
         console.log("Products page loaded");
 
-        // Existing functionality: Temporary product request simulation
-        const timer = setTimeout(function() {
+        const timer = setTimeout(function () {
             const productData = [
                 {
                     id: "p1",
@@ -63,6 +65,42 @@ function Products() {
                     originalPrice: 75.00,
                     image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600",
                     description: "Sleek architectural LED desk lamp with adjustable color temperature."
+                },
+                {
+                    id: "p5",
+                    name: "Premium Travel Backpack",
+                    category: "Accessories",
+                    price: 79.99,
+                    originalPrice: 99.99,
+                    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",
+                    description: "A spacious and stylish backpack for everyday use and travel."
+                },
+                {
+                    id: "p6",
+                    name: "Classic Analog Watch",
+                    category: "Accessories",
+                    price: 119.99,
+                    originalPrice: 149.99,
+                    image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600",
+                    description: "A timeless analog watch with a premium and elegant design."
+                },
+                {
+                    id: "p7",
+                    name: "Modern Living Room Chair",
+                    category: "Home",
+                    price: 229.99,
+                    originalPrice: 279.99,
+                    image: "https://images.unsplash.com/photo-1503602642458-232111445657?w=600",
+                    description: "A comfortable modern chair designed for stylish living spaces."
+                },
+                {
+                    id: "p8",
+                    name: "Wireless Bluetooth Speaker",
+                    category: "Electronics",
+                    price: 69.99,
+                    originalPrice: 89.99,
+                    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+                    description: "Enjoy clear sound and powerful bass with this portable speaker."
                 }
             ];
 
@@ -70,28 +108,83 @@ function Products() {
             setLoading(false);
         }, 1500);
 
-        // Existing functionality: Effect cleanup
-        return function() {
+        return function () {
             clearTimeout(timer);
         };
     }, []);
 
-    // NEW FUNCTIONALITY: Product ko shared cart mein add karna
-    const handleProductSelect = useCallback(function(product) {
+    const handleProductSelect = useCallback(function (product) {
         addToCart(product, 1);
         console.log("Selected product:", product.name);
     }, [addToCart]);
+   function handleCategorySelect(categoryName) {
+    setSelectedCategory(categoryName);
+}
 
-    // Existing functionality: Search products
-    const filteredProducts = useMemo(function() {
-        return products.filter(function(product) {
-            return product.name
+    // Search and category filtering
+    const filteredProducts = useMemo(function () {
+        return products.filter(function (product) {
+
+            const matchesSearch = product.name
                 .toLowerCase()
                 .includes(search.toLowerCase());
-        });
-    }, [products, search]);
 
-    // Existing functionality: Loading UI
+            const matchesCategory =
+                selectedCategory === "All Categories" ||
+                product.category === selectedCategory;
+
+            return matchesSearch && matchesCategory;
+        });
+    }, [products, search, selectedCategory]);
+
+    // Sorting
+    const sortedProducts = useMemo(function () {
+        const productsToSort = [...filteredProducts];
+
+        if (sortOption === "Price: Low to High") {
+            productsToSort.sort(function (a, b) {
+                return a.price - b.price;
+            });
+        }
+
+        if (sortOption === "Price: High to Low") {
+            productsToSort.sort(function (a, b) {
+                return b.price - a.price;
+            });
+        }
+
+        return productsToSort;
+    }, [filteredProducts, sortOption]);
+
+    // Reset pagination when filters or sorting change
+    useEffect(function () {
+        setCurrentPage(1);
+    }, [search, selectedCategory, sortOption]);
+
+    // Calculate total pages
+    const totalPages = Math.ceil(
+        sortedProducts.length / productsPerPage
+    );
+
+    // Calculate starting and ending positions
+    const startIndex = (currentPage - 1) * productsPerPage;
+    const endIndex = startIndex + productsPerPage;
+
+    // Get products for current page
+    const currentProducts = sortedProducts.slice(
+        startIndex,
+        endIndex
+    );
+
+    // Change page
+    function handlePageChange(pageNumber) {
+        if (pageNumber < 1 || pageNumber > totalPages) {
+            return;
+        }
+
+        setCurrentPage(pageNumber);
+    }
+
     if (loading) {
         return (
             <main className="products-page">
@@ -100,7 +193,6 @@ function Products() {
         );
     }
 
-    // Existing functionality: Error UI
     if (error) {
         return (
             <main className="products-page">
@@ -109,7 +201,6 @@ function Products() {
         );
     }
 
-    // Existing functionality: Empty product list
     if (products.length === 0) {
         return (
             <main className="products-page">
@@ -119,47 +210,82 @@ function Products() {
         );
     }
 
-    // Existing functionality: No search matches
-    if (filteredProducts.length === 0) {
-        return (
-            <main className="products-page">
-                <div className="products-page-header">
-                    <h1>Our Products</h1>
-                    <p>Explore our complete collection</p>
-                </div>
-
-                <SearchBar
-                    search={search}
-                    setSearch={setSearch}
-                />
-
-                <h2>No matching products found</h2>
-                <p>Try searching with a different product name.</p>
-            </main>
-        );
-    }
-
     return (
         <main className="products-page">
+
+            {/* Hero Section */}
+            <section className="hero-section">
+                <div className="hero-content">
+                    <span className="hero-tag">
+                        WELCOME TO SHOPSPHERE
+                    </span>
+
+                    <h1>
+                        Discover Products
+                        <span> You'll Love.</span>
+                    </h1>
+
+                    <p>
+                        Explore quality products, discover new trends
+                        and find everything you need in one place.
+                    </p>
+
+                    <a href="#all-products" className="hero-button">
+                        Explore Collection →
+                    </a>
+                </div>
+
+                <div className="hero-highlight">
+                    <span>YOUR STYLE</span>
+                    <h2>YOUR CHOICE.</h2>
+                    <p>Shop smarter. Live better.</p>
+                </div>
+            </section>
+
+            {/* Category Section */}
+            <CategorySection
+                onCategorySelect={handleCategorySelect}
+            />
+
             <div className="products-page-header">
                 <h1>Our Products</h1>
                 <p>Explore our complete collection</p>
             </div>
 
+            {/* Search */}
             <SearchBar
                 search={search}
                 setSearch={setSearch}
             />
 
-            <ProductFilters />
-
-            {/* NEW FUNCTIONALITY: ProductGrid ko cart callback dena */}
-            <ProductGrid
-                products={filteredProducts}
-                onProductSelect={handleProductSelect}
+            {/* Category and Sorting Filters */}
+            <ProductFilters
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                sortOption={sortOption}
+                setSortOption={setSortOption}
             />
 
-            <Pagination />
+            {/* Current Page Products */}
+            {currentProducts.length > 0 ? (
+                <ProductGrid
+                    products={currentProducts}
+                    onProductSelect={handleProductSelect}
+                />
+            ) : (
+                <div className="no-products-message">
+                    <h2>No matching products found</h2>
+                    <p>Try another search or category.</p>
+                </div>
+            )}
+
+            {/* Pagination */}
+            <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+            />
+
         </main>
     );
 }

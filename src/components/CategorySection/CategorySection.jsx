@@ -1,10 +1,12 @@
+
 import "./CategorySection.css";
 import CategoryCard from "../CategoryCard/CategoryCard";
 
-function CategorySection() {
+function CategorySection({ onCategorySelect }) {
 
     let categories = [
         {
+
             name: "Electronics",
             icon: "💻",
             count: "12 Items"
@@ -12,6 +14,7 @@ function CategorySection() {
         {
             name: "Fashion",
             icon: "👕",
+
             count: "24 Items"
         },
         {
@@ -36,11 +39,12 @@ function CategorySection() {
 
             <div className="category-grid">
 
-                {categories.map(function(category) {
+                {categories.map(function (category) {
                     return (
                         <CategoryCard
                             key={category.name}
                             category={category}
+                            onCategorySelect={onCategorySelect}
                         />
                     );
                 })}

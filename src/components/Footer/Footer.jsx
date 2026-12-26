@@ -1,9 +1,10 @@
+
 import "./Footer.css";
+import { Link } from "react-router-dom";
 
 function Footer() {
     return (
         <footer className="footer">
-
             <div className="footer-container">
 
                 <div className="footer-column">
@@ -15,16 +16,17 @@ function Footer() {
 
                 <div className="footer-column">
                     <h3>Shop</h3>
-                    <a href="#">All Products</a>
-                    <a href="#">Categories</a>
-                    <a href="#">Featured</a>
+                    <Link to="/">All Products</Link>
+                    <Link to="/">Categories</Link>
+                    <Link to="/">Featured</Link>
                 </div>
 
                 <div className="footer-column">
                     <h3>Account</h3>
-                    <a href="#">Login</a>
-                    <a href="#">Signup</a>
-                    <a href="#">My Orders</a>
+                    <Link to="/login">Login</Link>
+                    <Link to="/signup">Signup</Link>
+                    <Link to="/profile">My Profile</Link>
+                    <Link to="/my-orders">My Orders</Link>
                 </div>
 
                 <div className="footer-column">
@@ -39,7 +41,6 @@ function Footer() {
             <div className="footer-bottom">
                 <p>© 2026 ShopSphere. All rights reserved.</p>
             </div>
-
         </footer>
     );
 }

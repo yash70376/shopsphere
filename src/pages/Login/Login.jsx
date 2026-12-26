@@ -1,36 +1,25 @@
+
 import { useState, useContext } from "react";
-
+import { Link } from "react-router-dom";
 import "./Login.css";
-
 import AuthContext from "../../context/AuthContext";
 
 function Login() {
-
-    // NEW FUNCTIONALITY: Email ko React state se control karna
     const [email, setEmail] = useState("");
-
-    // NEW FUNCTIONALITY: Password ko React state se control karna
     const [password, setPassword] = useState("");
-
-    // NEW FUNCTIONALITY: Form validation errors store karna
     const [errors, setErrors] = useState({});
 
-    // NEW FUNCTIONALITY: AuthContext se login function lena
     const { login } = useContext(AuthContext);
 
-    // NEW FUNCTIONALITY: Email input ko state ke saath connect karna
     function handleEmailChange(event) {
         setEmail(event.target.value);
     }
 
-    // NEW FUNCTIONALITY: Password input ko state ke saath connect karna
     function handlePasswordChange(event) {
         setPassword(event.target.value);
     }
 
-    // NEW FUNCTIONALITY: Form validation
     function validateForm() {
-
         let newErrors = {};
 
         if (email.trim() === "") {
@@ -46,25 +35,19 @@ function Login() {
         }
 
         if (password !== "" && password.length < 6) {
-            newErrors.password =
-                "Password must be at least 6 characters";
+            newErrors.password = "Password must be at least 6 characters";
         }
 
         return newErrors;
     }
 
-    // NEW FUNCTIONALITY: Login form submit handle karna
     function handleSubmit(event) {
-
         event.preventDefault();
 
         const validationErrors = validateForm();
-
         setErrors(validationErrors);
 
         if (Object.keys(validationErrors).length === 0) {
-
-            // NEW FUNCTIONALITY: Valid form ke baad user ko login karna
             login();
 
             console.log("Login data:");
@@ -75,20 +58,13 @@ function Login() {
 
     return (
         <main className="login-page">
-
             <div className="login-container">
-
                 <h1>Login</h1>
-
                 <p>Welcome back to ShopSphere</p>
 
                 <form onSubmit={handleSubmit}>
-
                     <div className="form-group">
-
-                        <label htmlFor="email">
-                            Email
-                        </label>
+                        <label htmlFor="email">Email</label>
 
                         <input
                             id="email"
@@ -99,18 +75,12 @@ function Login() {
                         />
 
                         {errors.email && (
-                            <p className="form-error">
-                                {errors.email}
-                            </p>
+                            <p className="form-error">{errors.email}</p>
                         )}
-
                     </div>
 
                     <div className="form-group">
-
-                        <label htmlFor="password">
-                            Password
-                        </label>
+                        <label htmlFor="password">Password</label>
 
                         <input
                             id="password"
@@ -121,21 +91,23 @@ function Login() {
                         />
 
                         {errors.password && (
-                            <p className="form-error">
-                                {errors.password}
-                            </p>
+                            <p className="form-error">{errors.password}</p>
                         )}
-
                     </div>
 
-                    <button type="submit">
-                        Login
-                    </button>
+                    <div className="login-extra-links">
+                        <Link to="/forgot-password">Forgot Password?</Link>
+                    </div>
 
+                    <button type="submit">Login</button>
                 </form>
 
+                <div className="login-extra-links">
+                    <p>
+                        Don't have an account? <Link to="/signup">Sign Up</Link>
+                    </p>
+                </div>
             </div>
-
         </main>
     );
 }
