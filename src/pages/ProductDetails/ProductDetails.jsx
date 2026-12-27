@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+
+import { useState } from "react";
 import { useParams } from "react-router-dom";
 
 import "./ProductDetails.css";
@@ -10,6 +11,13 @@ import productsData from "../../data/products";
 function ProductDetails() {
     const { id } = useParams();
 
+    return (
+        <ProductDetailsContent key={id} id={id} />
+    );
+}
+
+function ProductDetailsContent({ id }) {
+
     const [quantity, setQuantity] = useState(1);
     const [isFavorite, setIsFavorite] = useState(false);
     const [cartMessage, setCartMessage] = useState("");
@@ -20,13 +28,6 @@ function ProductDetails() {
     const product = productsData.find(function (item) {
         return item.id === id;
     });
-
-    // Product change hone par old state reset karna
-    useEffect(function () {
-        setQuantity(1);
-        setIsFavorite(false);
-        setCartMessage("");
-    }, [id]);
 
     // Product na mile toh message show karna
     if (!product) {

@@ -29,6 +29,7 @@ function App() {
                 <Navbar />
 
                 <Routes>
+
                     {/* Main Pages */}
                     <Route path="/" element={<Products />} />
                     <Route path="/cart" element={<Cart />} />
@@ -63,7 +64,7 @@ function App() {
                     />
 
                     <Route
-                        path="/order-details"
+                        path="/order-details/:id"
                         element={
                             <ProtectedRoute>
                                 <OrderDetails />
@@ -81,6 +82,7 @@ function App() {
                             </main>
                         }
                     />
+
                 </Routes>
 
                 <Footer />

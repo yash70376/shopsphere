@@ -11,7 +11,7 @@ function MyOrders() {
             date: "12 Sep 2026",
             status: "Delivered",
             products: 2,
-            total: 4498,
+            total: 4508,
             productName: "SonicPro Wireless Headphones"
         },
         {

@@ -18,6 +18,7 @@ function OrderCard({ order }) {
             </div>
 
             <div className="order-middle">
+
                 <div>
                     <p className="order-label">Order Date</p>
                     <p>{order.date}</p>
@@ -34,12 +35,16 @@ function OrderCard({ order }) {
                         ₹{order.total.toLocaleString("en-IN")}
                     </p>
                 </div>
+
             </div>
 
             <div className="order-bottom">
                 <p>{order.productName}</p>
 
-                <Link to="/order-details" className="order-details-link">
+                <Link
+                    to={`/order-details/${order.id}`}
+                    className="order-details-link"
+                >
                     View Details
                 </Link>
             </div>

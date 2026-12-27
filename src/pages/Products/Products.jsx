@@ -15,7 +15,6 @@ import productsData from "../../data/products";
 function Products() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
 
     const [search, setSearch] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("All Categories");
@@ -46,8 +45,22 @@ function Products() {
         console.log("Selected product:", product.name);
     }, [addToCart]);
 
+    // Category change and pagination reset
     function handleCategorySelect(categoryName) {
         setSelectedCategory(categoryName);
+        setCurrentPage(1);
+    }
+
+    // Search change and pagination reset
+    function handleSearchChange(value) {
+        setSearch(value);
+        setCurrentPage(1);
+    }
+
+    // Sorting change and pagination reset
+    function handleSortChange(value) {
+        setSortOption(value);
+        setCurrentPage(1);
     }
 
     // Search and category filtering
@@ -85,11 +98,6 @@ function Products() {
         return productsToSort;
     }, [filteredProducts, sortOption]);
 
-    // Reset pagination when filters or sorting change
-    useEffect(function () {
-        setCurrentPage(1);
-    }, [search, selectedCategory, sortOption]);
-
     // Calculate total pages
     const totalPages = Math.ceil(
         sortedProducts.length / productsPerPage
@@ -118,14 +126,6 @@ function Products() {
         return (
             <main className="products-page">
                 <h1>Loading products...</h1>
-            </main>
-        );
-    }
-
-    if (error) {
-        return (
-            <main className="products-page">
-                <h1>{error}</h1>
             </main>
         );
     }
@@ -184,15 +184,15 @@ function Products() {
             {/* Search */}
             <SearchBar
                 search={search}
-                setSearch={setSearch}
+                setSearch={handleSearchChange}
             />
 
             {/* Category and Sorting Filters */}
             <ProductFilters
                 selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
+                setSelectedCategory={handleCategorySelect}
                 sortOption={sortOption}
-                setSortOption={setSortOption}
+                setSortOption={handleSortChange}
             />
 
             {/* Current Page Products */}
