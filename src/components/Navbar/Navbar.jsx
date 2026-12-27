@@ -25,7 +25,7 @@ function Navbar() {
             </div>
 
             <div className="nav-icons">
-                <span>🔍</span>
+               
 
                 {isLoggedIn ? (
                     <>

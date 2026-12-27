@@ -40,8 +40,6 @@ function Checkout() {
             <form onSubmit={handlePlaceOrder}>
                 <div className="checkout-content">
 
-                    {/* Shipping Information */}
-
                     <section className="shipping-section">
 
                         <h2>Shipping Information</h2>
@@ -130,8 +128,6 @@ function Checkout() {
 
                     </section>
 
-                    {/* Order Summary */}
-
                     <aside className="order-summary">
 
                         <h2>Order Summary</h2>
@@ -150,7 +146,7 @@ function Checkout() {
                                         </div>
 
                                         <span>
-                                            ${(item.price * item.quantity).toFixed(2)}
+                                            ₹{(item.price * item.quantity).toFixed(2)}
                                         </span>
                                     </div>
                                 );
@@ -162,19 +158,19 @@ function Checkout() {
 
                         <div className="summary-row">
                             <span>Subtotal</span>
-                            <span>${subtotal.toFixed(2)}</span>
+                            <span>₹{subtotal.toFixed(2)}</span>
                         </div>
 
                         <div className="summary-row">
                             <span>Shipping</span>
-                            <span>${shipping.toFixed(2)}</span>
+                            <span>₹{shipping.toFixed(2)}</span>
                         </div>
 
                         <div className="summary-divider"></div>
 
                         <div className="summary-total">
                             <span>Total</span>
-                            <span>${grandTotal.toFixed(2)}</span>
+                            <span>₹{grandTotal.toFixed(2)}</span>
                         </div>
 
                         <button

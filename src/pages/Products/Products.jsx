@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import "./Products.css";
@@ -9,6 +10,7 @@ import Pagination from "../../components/Pagination/Pagination";
 import CategorySection from "../../components/CategorySection/CategorySection";
 
 import { useCart } from "../../context/CartContext";
+import productsData from "../../data/products";
 
 function Products() {
     const [products, setProducts] = useState([]);
@@ -25,86 +27,12 @@ function Products() {
 
     const { addToCart } = useCart();
 
+    // Load products from shared data file
     useEffect(function () {
         console.log("Products page loaded");
 
         const timer = setTimeout(function () {
-            const productData = [
-                {
-                    id: "p1",
-                    name: "SonicPro Wireless Headphones",
-                    category: "Electronics",
-                    price: 199.99,
-                    originalPrice: 249.99,
-                    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",
-                    description: "Experience immersive active noise cancellation with ultra-soft memory foam earcups."
-                },
-                {
-                    id: "p2",
-                    name: "Aura Smartwatch Series 5",
-                    category: "Accessories",
-                    price: 149.50,
-                    originalPrice: 179.99,
-                    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
-                    description: "Track health metrics, heart rate, sleep quality, and GPS workouts."
-                },
-                {
-                    id: "p3",
-                    name: "Minimalist Leather Sneakers",
-                    category: "Fashion",
-                    price: 89.99,
-                    originalPrice: 110.00,
-                    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
-                    description: "Premium leather sneakers with ergonomic cushioned soles."
-                },
-                {
-                    id: "p4",
-                    name: "Ergonomic Wooden Desk Lamp",
-                    category: "Home",
-                    price: 59.99,
-                    originalPrice: 75.00,
-                    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600",
-                    description: "Sleek architectural LED desk lamp with adjustable color temperature."
-                },
-                {
-                    id: "p5",
-                    name: "Premium Travel Backpack",
-                    category: "Accessories",
-                    price: 79.99,
-                    originalPrice: 99.99,
-                    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",
-                    description: "A spacious and stylish backpack for everyday use and travel."
-                },
-                {
-                    id: "p6",
-                    name: "Classic Analog Watch",
-                    category: "Accessories",
-                    price: 119.99,
-                    originalPrice: 149.99,
-                    image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600",
-                    description: "A timeless analog watch with a premium and elegant design."
-                },
-                {
-                    id: "p7",
-                    name: "Modern Living Room Chair",
-                    category: "Home",
-                    price: 229.99,
-                    originalPrice: 279.99,
-                    image: "https://images.unsplash.com/photo-1503602642458-232111445657?w=600",
-                    description: "A comfortable modern chair designed for stylish living spaces."
-                },
-                {
-                    id: "p8",
-                    name: "Wireless Bluetooth Speaker",
-                    category: "Electronics",
-                    price: 69.99,
-                    originalPrice: 89.99,
-                    image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
-                    description: "Enjoy clear sound and powerful bass with this portable speaker."
-                }
-            ];
-
-            setProducts(productData);
+            setProducts(productsData);
             setLoading(false);
         }, 1500);
 
@@ -117,9 +45,10 @@ function Products() {
         addToCart(product, 1);
         console.log("Selected product:", product.name);
     }, [addToCart]);
-   function handleCategorySelect(categoryName) {
-    setSelectedCategory(categoryName);
-}
+
+    function handleCategorySelect(categoryName) {
+        setSelectedCategory(categoryName);
+    }
 
     // Search and category filtering
     const filteredProducts = useMemo(function () {

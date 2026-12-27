@@ -6,8 +6,8 @@ import CartItem from "../../components/CartItem/CartItem";
 import { useCart } from "../../context/CartContext";
 
 function Cart() {
-    // NEW FUNCTIONALITY: Shared cart ka actual data lena
     const { cartItems } = useCart();
+
     const totalItems = cartItems.reduce(function (total, item) {
         return total + item.quantity;
     }, 0);
@@ -18,16 +18,13 @@ function Cart() {
 
     return (
         <main className="cart-page">
-
             <div className="cart-header">
                 <h1>Your Cart</h1>
                 <p>Review your selected products</p>
             </div>
 
             <div className="cart-content">
-
                 <section className="cart-items-section">
-
                     <h2>Cart Items</h2>
 
                     {cartItems.length === 0 ? (
@@ -42,7 +39,6 @@ function Cart() {
                             );
                         })
                     )}
-
                 </section>
 
                 <aside className="order-summary">
@@ -50,16 +46,20 @@ function Cart() {
 
                     <p>Total items: {totalItems}</p>
 
-                    <p>Grand Total: ${grandTotal.toFixed(2)}</p>
+                    <p>
+                        Grand Total: ₹{grandTotal.toLocaleString("en-IN", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        })}
+                    </p>
                 </aside>
+
                 {cartItems.length > 0 && (
                     <Link to="/checkout">
                         Proceed to Checkout
                     </Link>
                 )}
-
             </div>
-
         </main>
     );
 }

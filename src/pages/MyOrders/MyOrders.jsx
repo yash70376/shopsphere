@@ -1,3 +1,4 @@
+
 import "./MyOrders.css";
 
 import OrderCard from "../../components/OrderCard/OrderCard";
@@ -10,7 +11,7 @@ function MyOrders() {
             date: "12 Sep 2026",
             status: "Delivered",
             products: 2,
-            total: 359.49,
+            total: 4498,
             productName: "SonicPro Wireless Headphones"
         },
         {
@@ -18,7 +19,7 @@ function MyOrders() {
             date: "15 Sep 2026",
             status: "Processing",
             products: 1,
-            total: 199.99,
+            total: 1999,
             productName: "Aura Smartwatch Series 5"
         }
     ];

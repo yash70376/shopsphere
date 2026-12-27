@@ -1,3 +1,4 @@
+
 import "./OrderDetails.css";
 
 import OrderProduct from "../../components/OrderProduct/OrderProduct";
@@ -13,7 +14,7 @@ function OrderDetails() {
             {
                 id: "p1",
                 name: "SonicPro Wireless Headphones",
-                price: 199.99,
+                price: 2499,
                 quantity: 1,
                 image:
                     "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300"
@@ -21,7 +22,7 @@ function OrderDetails() {
             {
                 id: "p2",
                 name: "Aura Smartwatch Series 5",
-                price: 149.50,
+                price: 1999,
                 quantity: 1,
                 image:
                     "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300"
@@ -36,9 +37,9 @@ function OrderDetails() {
             zip: "282001"
         },
 
-        subtotal: 349.49,
-        shipping: 10.00,
-        total: 359.49
+        subtotal: 4498,
+        shipping: 10,
+        total: 4508
     };
 
 
@@ -148,19 +149,19 @@ function OrderDetails() {
 
                     <div className="summary-row">
                         <span>Subtotal</span>
-                        <span>${order.subtotal}</span>
+                        <span>₹{order.subtotal.toLocaleString("en-IN")}</span>
                     </div>
 
                     <div className="summary-row">
                         <span>Shipping</span>
-                        <span>${order.shipping}</span>
+                        <span>₹{order.shipping.toLocaleString("en-IN")}</span>
                     </div>
 
                     <div className="summary-divider"></div>
 
                     <div className="summary-total">
                         <span>Total</span>
-                        <span>${order.total}</span>
+                        <span>₹{order.total.toLocaleString("en-IN")}</span>
                     </div>
 
                 </div>

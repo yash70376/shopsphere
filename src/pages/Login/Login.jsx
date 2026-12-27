@@ -1,6 +1,6 @@
 
 import { useState, useContext } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Login.css";
 import AuthContext from "../../context/AuthContext";
 
@@ -10,6 +10,9 @@ function Login() {
     const [errors, setErrors] = useState({});
 
     const { login } = useContext(AuthContext);
+
+    const navigate = useNavigate();
+    const location = useLocation();
 
     function handleEmailChange(event) {
         setEmail(event.target.value);
@@ -50,6 +53,8 @@ function Login() {
         if (Object.keys(validationErrors).length === 0) {
             login();
 
+            const redirectPath = location.state?.from?.pathname || "/";
+            navigate(redirectPath);
         }
     }
 

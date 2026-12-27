@@ -12,6 +12,7 @@ function CartItem({ item }) {
     function increaseQuantity() {
         updateCartQuantity(item.id, item.quantity + 1);
     }
+
     const itemSubtotal = item.price * item.quantity;
 
     return (
@@ -31,10 +32,11 @@ function CartItem({ item }) {
                 </p>
 
                 <p className="cart-item-price">
-                    ${item.price}
+                    ₹{item.price.toFixed(2)}
                 </p>
+
                 <p className="cart-item-subtotal">
-                    Subtotal: ${itemSubtotal.toFixed(2)}
+                    Subtotal: ₹{itemSubtotal.toFixed(2)}
                 </p>
 
                 <div className="cart-item-actions">

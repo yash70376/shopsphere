@@ -31,7 +31,7 @@ function OrderCard({ order }) {
                 <div>
                     <p className="order-label">Total</p>
                     <p className="order-total">
-                        ${order.total}
+                        ₹{order.total.toLocaleString("en-IN")}
                     </p>
                 </div>
             </div>

@@ -1,3 +1,4 @@
+
 import "./OrderProduct.css";
 
 function OrderProduct({ product }) {
@@ -23,7 +24,7 @@ function OrderProduct({ product }) {
             </div>
 
             <div className="order-product-price">
-                ${product.price}
+                ₹{product.price.toLocaleString("en-IN")}
             </div>
 
         </div>

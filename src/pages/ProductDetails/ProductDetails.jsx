@@ -1,81 +1,57 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
-import { useState } from "react";
 import "./ProductDetails.css";
 
 import ProductCard from "../../components/ProductCard/ProductCard";
-
-// NEW FUNCTIONALITY: Shared cart access karna
 import { useCart } from "../../context/CartContext";
+import productsData from "../../data/products";
 
 function ProductDetails() {
+    const { id } = useParams();
+
     const [quantity, setQuantity] = useState(1);
     const [isFavorite, setIsFavorite] = useState(false);
     const [cartMessage, setCartMessage] = useState("");
 
-    // NEW FUNCTIONALITY: Shared cart ka addToCart function lena
     const { addToCart } = useCart();
 
-    let product = {
-        id: "p1",
-        name: "SonicPro Wireless Headphones",
-        category: "Electronics",
-        price: 199.99,
-        originalPrice: 249.99,
-        rating: 4.8,
-        reviews: 142,
-        stock: 10,
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800",
-        description: "Experience immersive active noise cancellation with ultra-soft memory foam earcups."
-    };
+    // URL ki ID se selected product find karna
+    const product = productsData.find(function (item) {
+        return item.id === id;
+    });
 
-    let relatedProducts = [
-        {
-            id: "p2",
-            name: "Aura Smartwatch Series 5",
-            category: "Accessories",
-            price: 149.50,
-            originalPrice: 179.99,
-            image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",
-            description: "Track health metrics, heart rate, sleep quality, and GPS workouts."
-        },
-        {
-            id: "p3",
-            name: "Minimalist Leather Sneakers",
-            category: "Fashion",
-            price: 89.99,
-            originalPrice: 110.00,
-            image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
-            description: "Premium leather sneakers with ergonomic cushioned soles."
-        },
-        {
-            id: "p4",
-            name: "Ergonomic Wooden Desk Lamp",
-            category: "Home",
-            price: 59.99,
-            originalPrice: 75.00,
-            image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600",
-            description: "Sleek architectural LED desk lamp with adjustable color temperature."
-        },
-        {
-            id: "p5",
-            name: "Ultra-Wide Curved Gaming Monitor",
-            category: "Electronics",
-            price: 429.99,
-            originalPrice: 499.99,
-            image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600",
-            description: "Ultra-wide curved monitor designed for immersive gaming and productivity."
-        }
-    ];
+    // Product change hone par old state reset karna
+    useEffect(function () {
+        setQuantity(1);
+        setIsFavorite(false);
+        setCartMessage("");
+    }, [id]);
 
-    // NEW FUNCTIONALITY: Selected quantity ke saath cart mein product add karna
+    // Product na mile toh message show karna
+    if (!product) {
+        return (
+            <main className="product-details-page">
+                <h1>Product Not Found</h1>
+                <p>The product you are looking for does not exist.</p>
+            </main>
+        );
+    }
+
+    // Baaki products ko related products banana
+    const relatedProducts = productsData.filter(function (item) {
+        return item.id !== product.id;
+    });
+
+    // Selected quantity ke saath cart mein add karna
     function handleAddToCart() {
         addToCart(product, quantity);
         setCartMessage("Product added to cart!");
     }
 
     function increaseQuantity() {
-        if (quantity < product.stock) {
-            setQuantity(function(previousQuantity) {
+        if (product.stock === undefined || quantity < product.stock) {
+            setQuantity(function (previousQuantity) {
                 return previousQuantity + 1;
             });
         }
@@ -83,7 +59,7 @@ function ProductDetails() {
 
     function decreaseQuantity() {
         if (quantity > 1) {
-            setQuantity(function(previousQuantity) {
+            setQuantity(function (previousQuantity) {
                 return previousQuantity - 1;
             });
         }
@@ -106,18 +82,20 @@ function ProductDetails() {
 
                     <h1>{product.name}</h1>
 
-                    <div className="details-rating">
-                        ⭐ {product.rating}
-                        <span>{product.reviews} Reviews</span>
-                    </div>
+                    {product.rating !== undefined && (
+                        <div className="details-rating">
+                            ⭐ {product.rating}
+                            <span>{product.reviews} Reviews</span>
+                        </div>
+                    )}
 
                     <div className="details-price">
                         <span className="current-price">
-                            ${product.price}
+                            ₹{product.price.toFixed(2)}
                         </span>
 
                         <span className="old-price">
-                            ${product.originalPrice}
+                            ₹{product.originalPrice.toFixed(2)}
                         </span>
                     </div>
 
@@ -125,22 +103,33 @@ function ProductDetails() {
                         {product.description}
                     </p>
 
-                    {product.stock > 0 ? (
+                    {product.stock !== undefined && (
+                        <p className="details-stock">
+                            Stock:
+                            <strong>
+                                {product.stock} available
+                            </strong>
+                        </p>
+                    )}
+
+                    {product.stock !== undefined && product.stock < 5 && product.stock > 0 && (
+                        <p className="low-stock-warning">
+                            Only {product.stock} left!
+                        </p>
+                    )}
+
+                    {product.stock === 0 ? (
                         <>
-                            <p className="details-stock">
-                                Stock:
-                                <strong>
-                                    {product.stock} available
-                                </strong>
+                            <p className="out-of-stock">
+                                Out of Stock
                             </p>
 
-                            {/* Existing functionality: Low stock warning */}
-                            {product.stock < 5 && (
-                                <p className="low-stock-warning">
-                                    Only {product.stock} left!
-                                </p>
-                            )}
-
+                            <button disabled>
+                                Out of Stock
+                            </button>
+                        </>
+                    ) : (
+                        <>
                             <div className="details-quantity">
                                 <span>Quantity</span>
 
@@ -151,15 +140,21 @@ function ProductDetails() {
 
                                     <span>{quantity}</span>
 
-                                    <button onClick={increaseQuantity}>
+                                    <button
+                                        onClick={increaseQuantity}
+                                        disabled={
+                                            product.stock !== undefined &&
+                                            quantity >= product.stock
+                                        }
+                                    >
                                         +
                                     </button>
                                 </div>
                             </div>
 
                             <button
-                                onClick={function() {
-                                    setIsFavorite(function(previousFavorite) {
+                                onClick={function () {
+                                    setIsFavorite(function (previousFavorite) {
                                         return !previousFavorite;
                                     });
                                 }}
@@ -176,22 +171,11 @@ function ProductDetails() {
                                 Add to Cart
                             </button>
 
-                            {/* Existing functionality: Cart success message */}
                             {cartMessage && (
-                                <p className="cart-message">
+                                <p className="cart-message" role="status">
                                     {cartMessage}
                                 </p>
                             )}
-                        </>
-                    ) : (
-                        <>
-                            <p className="out-of-stock">
-                                Out of Stock
-                            </p>
-
-                            <button disabled>
-                                Out of Stock
-                            </button>
                         </>
                     )}
                 </div>
@@ -207,13 +191,12 @@ function ProductDetails() {
                 </div>
 
                 <div className="related-grid">
-                    {relatedProducts.map(function(product) {
+                    {relatedProducts.map(function (relatedProduct) {
                         return (
                             <ProductCard
-                                key={product.id}
-                                product={product}
-                                // NEW FUNCTIONALITY: Related product ko shared cart mein add karna
-                                onProductSelect={function(selectedProduct) {
+                                key={relatedProduct.id}
+                                product={relatedProduct}
+                                onProductSelect={function (selectedProduct) {
                                     addToCart(selectedProduct, 1);
                                 }}
                             />

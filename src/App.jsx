@@ -18,6 +18,7 @@ import OrderDetails from "./pages/OrderDetails/OrderDetails";
 
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer/Footer";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
 import { CartProvider } from "./context/CartContext";
 
@@ -38,12 +39,48 @@ function App() {
                     <Route path="/signup" element={<Signup />} />
                     <Route path="/forgot-password" element={<ForgotPassword />} />
                     <Route path="/reset-password" element={<ResetPassword />} />
-                   <Route path="/email-verification" element={<EmailVerification />} />
-                    {/* Customer Account Pages */}
-                    <Route path="/product-details" element={<ProductDetails />} />
-                    <Route path="/profile" element={<Profile />} />
-                    <Route path="/my-orders" element={<MyOrders />} />
-                    <Route path="/order-details" element={<OrderDetails />} />
+                    <Route path="/email-verification" element={<EmailVerification />} />
+
+                    {/* Customer Pages */}
+                    <Route path="/product-details/:id" element={<ProductDetails />} />
+
+                    <Route
+                        path="/profile"
+                        element={
+                            <ProtectedRoute>
+                                <Profile />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/my-orders"
+                        element={
+                            <ProtectedRoute>
+                                <MyOrders />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/order-details"
+                        element={
+                            <ProtectedRoute>
+                                <OrderDetails />
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    {/* 404 Page */}
+                    <Route
+                        path="*"
+                        element={
+                            <main>
+                                <h1>404 - Page Not Found</h1>
+                                <p>The page you are looking for does not exist.</p>
+                            </main>
+                        }
+                    />
                 </Routes>
 
                 <Footer />

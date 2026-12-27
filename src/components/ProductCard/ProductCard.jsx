@@ -1,10 +1,14 @@
 
 import { Link } from "react-router-dom";
+import "./ProductCard.css";
 
 function ProductCard({ product, onProductSelect }) {
     return (
         <div className="product-card">
-            <Link to="/product-details" className="product-details-link">
+            <Link
+                to={`/product-details/${product.id}`}
+                className="product-details-link"
+            >
                 <div className="product-image">
                     <img
                         src={product.image}
@@ -19,7 +23,7 @@ function ProductCard({ product, onProductSelect }) {
                 </p>
 
                 <Link
-                    to="/product-details"
+                    to={`/product-details/${product.id}`}
                     className="product-title-link"
                 >
                     <h3>{product.name}</h3>
@@ -30,13 +34,19 @@ function ProductCard({ product, onProductSelect }) {
                 </p>
 
                 <div className="product-bottom">
-                    <div>
+                    <div className="product-prices">
                         <span className="product-price">
-                            ${product.price}
+                            ₹{product.price.toLocaleString("en-IN", {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            })}
                         </span>
 
                         <span className="original-price">
-                            ${product.originalPrice}
+                            ₹{product.originalPrice.toLocaleString("en-IN", {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2
+                            })}
                         </span>
                     </div>
 
