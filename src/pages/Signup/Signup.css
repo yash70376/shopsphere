@@ -108,3 +108,16 @@
         padding: 24px 20px;
     }
 }
+
+.signup-error {
+    color: #d32f2f;
+    font-size: 12px;
+    margin: 0;
+}
+
+.signup-success {
+    margin-top: 14px;
+    color: #237a3b;
+    font-size: 13px;
+    line-height: 1.5;
+}

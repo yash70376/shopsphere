@@ -1,11 +1,24 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 
 const CartContext = createContext();
 
 // Shared cart state provide karna
 function CartProvider({ children }) {
-    const [cartItems, setCartItems] = useState([]);
+
+    const [cartItems, setCartItems] = useState(function () {
+        const savedCart = localStorage.getItem("shopsphere-cart");
+
+        return savedCart ? JSON.parse(savedCart) : [];
+    });
+
+    // Cart changes hone par localStorage mein save karna
+    useEffect(function () {
+        localStorage.setItem(
+            "shopsphere-cart",
+            JSON.stringify(cartItems)
+        );
+    }, [cartItems]);
 
     // Cart mein product add ya quantity update karna
     function addToCart(product, quantity = 1) {
@@ -43,7 +56,7 @@ function CartProvider({ children }) {
         });
     }
 
-    // NEW: Product ki quantity update karna
+    // Product ki quantity update karna
     function updateCartQuantity(productId, newQuantity) {
         if (newQuantity < 1) {
             return;

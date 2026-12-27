@@ -38,8 +38,7 @@ function App() {
                     <Route path="/signup" element={<Signup />} />
                     <Route path="/forgot-password" element={<ForgotPassword />} />
                     <Route path="/reset-password" element={<ResetPassword />} />
-                    <Route path="/verify-email" element={<EmailVerification />} />
-
+                   <Route path="/email-verification" element={<EmailVerification />} />
                     {/* Customer Account Pages */}
                     <Route path="/product-details" element={<ProductDetails />} />
                     <Route path="/profile" element={<Profile />} />
